@@ -12,6 +12,7 @@ All URIs are relative to *https://us1.pdfgeneratorapi.com/api/v4*
 | [**get_template_schema**](TemplatesApi.md#get_template_schema) | **GET** /templates/schema | Get schema |
 | [**get_templates**](TemplatesApi.md#get_templates) | **GET** /templates | Get templates |
 | [**import_template**](TemplatesApi.md#import_template) | **POST** /templates/import | Import template |
+| [**measure_text**](TemplatesApi.md#measure_text) | **POST** /templates/measure-text | Measure text |
 | [**open_editor**](TemplatesApi.md#open_editor) | **POST** /templates/{templateId}/editor | Open editor |
 | [**update_template**](TemplatesApi.md#update_template) | **PUT** /templates/{templateId} | Update template |
 | [**validate_template**](TemplatesApi.md#validate_template) | **POST** /templates/validate | Validate template |
@@ -229,7 +230,7 @@ nil (empty response body)
 
 ## get_template
 
-> <InlineObject18> get_template(template_id)
+> <InlineObject18> get_template(template_id, opts)
 
 Get template
 
@@ -248,10 +249,13 @@ end
 
 api_instance = PDFGeneratorAPI::TemplatesApi.new
 template_id = 19375 # Integer | Template unique identifier
+opts = {
+  images: 'include' # String | `omit` replaces every file embedded in the definition with a short marker naming its type and size, such as `[omitted: image/png, 48 KB]`: an image given as a data URI (a component's `value`, a page's `backgroundImage`, an entry of `resources`) and the `backgroundPdf`. The rest of the definition is unchanged. A definition that still carries a marker cannot be saved: read the template with its images to change it, or change it with the template builder. `include`, the default, returns the definition whole. 
+}
 
 begin
   # Get template
-  result = api_instance.get_template(template_id)
+  result = api_instance.get_template(template_id, opts)
   p result
 rescue PDFGeneratorAPI::ApiError => e
   puts "Error when calling TemplatesApi->get_template: #{e}"
@@ -262,12 +266,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject18>, Integer, Hash)> get_template_with_http_info(template_id)
+> <Array(<InlineObject18>, Integer, Hash)> get_template_with_http_info(template_id, opts)
 
 ```ruby
 begin
   # Get template
-  data, status_code, headers = api_instance.get_template_with_http_info(template_id)
+  data, status_code, headers = api_instance.get_template_with_http_info(template_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <InlineObject18>
@@ -281,6 +285,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **template_id** | **Integer** | Template unique identifier |  |
+| **images** | **String** | &#x60;omit&#x60; replaces every file embedded in the definition with a short marker naming its type and size, such as &#x60;[omitted: image/png, 48 KB]&#x60;: an image given as a data URI (a component&#39;s &#x60;value&#x60;, a page&#39;s &#x60;backgroundImage&#x60;, an entry of &#x60;resources&#x60;) and the &#x60;backgroundPdf&#x60;. The rest of the definition is unchanged. A definition that still carries a marker cannot be saved: read the template with its images to change it, or change it with the template builder. &#x60;include&#x60;, the default, returns the definition whole.  | [optional][default to &#39;include&#39;] |
 
 ### Return type
 
@@ -569,6 +574,75 @@ end
 ### Return type
 
 [**InlineObject18**](InlineObject18.md)
+
+### Authorization
+
+[JSONWebTokenAuth](../README.md#JSONWebTokenAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## measure_text
+
+> <MeasureText200Response> measure_text(measure_text_request)
+
+Measure text
+
+Lays out up to 20 texts the way a template's text components draw them and returns, for each, its width on one line, the lines it breaks into at the given width and its height, so a text box can be sized before the template is rendered. Font sizes are in pixels; widths and heights are in `unit`. A text is measured as given: `{placeholders}` are not filled in. A text containing HTML is measured for its height only, the height the template's layout gives it; its `width`, `lines` and `line_count` are `null`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'pdf_generator_api_client'
+# setup authorization
+PDFGeneratorAPI.configure do |config|
+  # Configure Bearer authorization (JWT): JSONWebTokenAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = PDFGeneratorAPI::TemplatesApi.new
+measure_text_request = PDFGeneratorAPI::MeasureTextRequest.new({texts: [PDFGeneratorAPI::MeasureTextRequestTextsInner.new({text: 'Thank you for your order', width: 5.6, font_size: 12})]}) # MeasureTextRequest | 
+
+begin
+  # Measure text
+  result = api_instance.measure_text(measure_text_request)
+  p result
+rescue PDFGeneratorAPI::ApiError => e
+  puts "Error when calling TemplatesApi->measure_text: #{e}"
+end
+```
+
+#### Using the measure_text_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<MeasureText200Response>, Integer, Hash)> measure_text_with_http_info(measure_text_request)
+
+```ruby
+begin
+  # Measure text
+  data, status_code, headers = api_instance.measure_text_with_http_info(measure_text_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <MeasureText200Response>
+rescue PDFGeneratorAPI::ApiError => e
+  puts "Error when calling TemplatesApi->measure_text_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **measure_text_request** | [**MeasureTextRequest**](MeasureTextRequest.md) |  |  |
+
+### Return type
+
+[**MeasureText200Response**](MeasureText200Response.md)
 
 ### Authorization
 

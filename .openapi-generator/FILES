@@ -77,6 +77,7 @@ docs/GetFonts200Response.md
 docs/GetFormSchema200Response.md
 docs/GetStatus200Response.md
 docs/GetTemplateLibrary200Response.md
+docs/GetTemplateLibraryItems200Response.md
 docs/GetTemplateSchema200Response.md
 docs/ImportFormBase64.md
 docs/ImportFormRequest.md
@@ -125,6 +126,11 @@ docs/KeyFieldParam.md
 docs/MakeAccessibleBase64.md
 docs/MakeAccessibleRequest.md
 docs/MakeAccessibleUrl.md
+docs/MeasureText200Response.md
+docs/MeasureText200ResponseMeta.md
+docs/MeasureText200ResponseResponseInner.md
+docs/MeasureTextRequest.md
+docs/MeasureTextRequestTextsInner.md
 docs/MetadataParam.md
 docs/MiscApi.md
 docs/OpenEditorRequest.md
@@ -252,6 +258,7 @@ lib/pdf_generator_api_client/models/get_fonts200_response.rb
 lib/pdf_generator_api_client/models/get_form_schema200_response.rb
 lib/pdf_generator_api_client/models/get_status200_response.rb
 lib/pdf_generator_api_client/models/get_template_library200_response.rb
+lib/pdf_generator_api_client/models/get_template_library_items200_response.rb
 lib/pdf_generator_api_client/models/get_template_schema200_response.rb
 lib/pdf_generator_api_client/models/import_form_base64.rb
 lib/pdf_generator_api_client/models/import_form_request.rb
@@ -300,6 +307,11 @@ lib/pdf_generator_api_client/models/key_field_param.rb
 lib/pdf_generator_api_client/models/make_accessible_base64.rb
 lib/pdf_generator_api_client/models/make_accessible_request.rb
 lib/pdf_generator_api_client/models/make_accessible_url.rb
+lib/pdf_generator_api_client/models/measure_text200_response.rb
+lib/pdf_generator_api_client/models/measure_text200_response_meta.rb
+lib/pdf_generator_api_client/models/measure_text200_response_response_inner.rb
+lib/pdf_generator_api_client/models/measure_text_request.rb
+lib/pdf_generator_api_client/models/measure_text_request_texts_inner.rb
 lib/pdf_generator_api_client/models/metadata_param.rb
 lib/pdf_generator_api_client/models/open_editor_request.rb
 lib/pdf_generator_api_client/models/open_editor_request_data.rb
@@ -418,6 +430,7 @@ spec/models/get_fonts200_response_spec.rb
 spec/models/get_form_schema200_response_spec.rb
 spec/models/get_status200_response_spec.rb
 spec/models/get_template_library200_response_spec.rb
+spec/models/get_template_library_items200_response_spec.rb
 spec/models/get_template_schema200_response_spec.rb
 spec/models/import_form_base64_spec.rb
 spec/models/import_form_request_spec.rb
@@ -466,6 +479,11 @@ spec/models/key_field_param_spec.rb
 spec/models/make_accessible_base64_spec.rb
 spec/models/make_accessible_request_spec.rb
 spec/models/make_accessible_url_spec.rb
+spec/models/measure_text200_response_meta_spec.rb
+spec/models/measure_text200_response_response_inner_spec.rb
+spec/models/measure_text200_response_spec.rb
+spec/models/measure_text_request_spec.rb
+spec/models/measure_text_request_texts_inner_spec.rb
 spec/models/metadata_param_spec.rb
 spec/models/open_editor_request_data_spec.rb
 spec/models/open_editor_request_spec.rb

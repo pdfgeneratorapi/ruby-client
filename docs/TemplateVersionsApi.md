@@ -82,7 +82,7 @@ nil (empty response body)
 
 ## get_template_version
 
-> <InlineObject18> get_template_version(template_id, template_version)
+> <InlineObject18> get_template_version(template_id, template_version, opts)
 
 Get template version
 
@@ -102,10 +102,13 @@ end
 api_instance = PDFGeneratorAPI::TemplateVersionsApi.new
 template_id = 19375 # Integer | Template unique identifier
 template_version = 56 # Integer | Unique ID of the template version.
+opts = {
+  images: 'include' # String | `omit` replaces every file embedded in the definition with a short marker naming its type and size, such as `[omitted: image/png, 48 KB]`: an image given as a data URI (a component's `value`, a page's `backgroundImage`, an entry of `resources`) and the `backgroundPdf`. The rest of the definition is unchanged. A definition that still carries a marker cannot be saved: read the template with its images to change it, or change it with the template builder. `include`, the default, returns the definition whole. 
+}
 
 begin
   # Get template version
-  result = api_instance.get_template_version(template_id, template_version)
+  result = api_instance.get_template_version(template_id, template_version, opts)
   p result
 rescue PDFGeneratorAPI::ApiError => e
   puts "Error when calling TemplateVersionsApi->get_template_version: #{e}"
@@ -116,12 +119,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject18>, Integer, Hash)> get_template_version_with_http_info(template_id, template_version)
+> <Array(<InlineObject18>, Integer, Hash)> get_template_version_with_http_info(template_id, template_version, opts)
 
 ```ruby
 begin
   # Get template version
-  data, status_code, headers = api_instance.get_template_version_with_http_info(template_id, template_version)
+  data, status_code, headers = api_instance.get_template_version_with_http_info(template_id, template_version, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <InlineObject18>
@@ -136,6 +139,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **template_id** | **Integer** | Template unique identifier |  |
 | **template_version** | **Integer** | Unique ID of the template version. |  |
+| **images** | **String** | &#x60;omit&#x60; replaces every file embedded in the definition with a short marker naming its type and size, such as &#x60;[omitted: image/png, 48 KB]&#x60;: an image given as a data URI (a component&#39;s &#x60;value&#x60;, a page&#39;s &#x60;backgroundImage&#x60;, an entry of &#x60;resources&#x60;) and the &#x60;backgroundPdf&#x60;. The rest of the definition is unchanged. A definition that still carries a marker cannot be saved: read the template with its images to change it, or change it with the template builder. &#x60;include&#x60;, the default, returns the definition whole.  | [optional][default to &#39;include&#39;] |
 
 ### Return type
 
