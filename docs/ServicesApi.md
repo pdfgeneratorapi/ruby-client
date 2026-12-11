@@ -11,6 +11,8 @@ All URIs are relative to *https://us1.pdfgeneratorapi.com/api/v4*
 | [**fill_form_fields**](ServicesApi.md#fill_form_fields) | **POST** /pdfservices/form/fill | Fill form fields |
 | [**make_accessible**](ServicesApi.md#make_accessible) | **POST** /pdfservices/make-accessible | Make accessible |
 | [**optimize_document**](ServicesApi.md#optimize_document) | **POST** /pdfservices/optimize | Optimize document |
+| [**sign_document**](ServicesApi.md#sign_document) | **POST** /pdfservices/sign | Sign document |
+| [**validate_pdf_signatures**](ServicesApi.md#validate_pdf_signatures) | **POST** /pdfservices/signatures | Validate PDF signatures |
 
 
 ## add_watermark
@@ -485,6 +487,144 @@ end
 ### Return type
 
 [**InlineObject11**](InlineObject11.md)
+
+### Authorization
+
+[JSONWebTokenAuth](../README.md#JSONWebTokenAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## sign_document
+
+> <InlineObject8> sign_document(sign_document_request)
+
+Sign document
+
+Seals a PDF document from base64 string or a remote URL with a digital signature (PAdES B-T) that carries a trusted RFC 3161 timestamp. This is the same seal the Document Viewer adds when a document is signed with Simple Electronic Signature. The signer's details are recorded in the signature itself.  The seal is invisible unless you send `signature`: a PNG image and a location on the page. The image then becomes the visible appearance of the signature, scaled to fit the box without distortion.  Requires the Simple Electronic Signature feature in your pricing plan, turned on in Document settings. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'pdf_generator_api_client'
+# setup authorization
+PDFGeneratorAPI.configure do |config|
+  # Configure Bearer authorization (JWT): JSONWebTokenAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = PDFGeneratorAPI::ServicesApi.new
+sign_document_request = PDFGeneratorAPI::SignBase64.new({file_base64: 'file_base64_example'}) # SignDocumentRequest | 
+
+begin
+  # Sign document
+  result = api_instance.sign_document(sign_document_request)
+  p result
+rescue PDFGeneratorAPI::ApiError => e
+  puts "Error when calling ServicesApi->sign_document: #{e}"
+end
+```
+
+#### Using the sign_document_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InlineObject8>, Integer, Hash)> sign_document_with_http_info(sign_document_request)
+
+```ruby
+begin
+  # Sign document
+  data, status_code, headers = api_instance.sign_document_with_http_info(sign_document_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InlineObject8>
+rescue PDFGeneratorAPI::ApiError => e
+  puts "Error when calling ServicesApi->sign_document_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **sign_document_request** | [**SignDocumentRequest**](SignDocumentRequest.md) |  |  |
+
+### Return type
+
+[**InlineObject8**](InlineObject8.md)
+
+### Authorization
+
+[JSONWebTokenAuth](../README.md#JSONWebTokenAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## validate_pdf_signatures
+
+> <InlineObject16> validate_pdf_signatures(validate_pdf_signatures_request)
+
+Validate PDF signatures
+
+Reports on every digital signature a PDF document from a base64 string or a remote URL carries: who signed, when a timestamp authority attested it, whether the signed bytes are unchanged and whether the certificate chains to a trusted root. The report is the same one [Validate document signatures](#tag/Documents/operation/getDocumentSignatures) returns for a stored document.  Facts are reported separately from the verdict, because a reader and a validation library can disagree in both directions. `status` reduces them to one answer, worst case first.  Each request consumes one credit. A request that reports `unavailable` — signature validation not being enabled on the deployment — validates nothing and is not charged. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'pdf_generator_api_client'
+# setup authorization
+PDFGeneratorAPI.configure do |config|
+  # Configure Bearer authorization (JWT): JSONWebTokenAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = PDFGeneratorAPI::ServicesApi.new
+validate_pdf_signatures_request = PDFGeneratorAPI::SignatureValidationBase64.new({file_base64: 'file_base64_example'}) # ValidatePdfSignaturesRequest | 
+
+begin
+  # Validate PDF signatures
+  result = api_instance.validate_pdf_signatures(validate_pdf_signatures_request)
+  p result
+rescue PDFGeneratorAPI::ApiError => e
+  puts "Error when calling ServicesApi->validate_pdf_signatures: #{e}"
+end
+```
+
+#### Using the validate_pdf_signatures_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InlineObject16>, Integer, Hash)> validate_pdf_signatures_with_http_info(validate_pdf_signatures_request)
+
+```ruby
+begin
+  # Validate PDF signatures
+  data, status_code, headers = api_instance.validate_pdf_signatures_with_http_info(validate_pdf_signatures_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InlineObject16>
+rescue PDFGeneratorAPI::ApiError => e
+  puts "Error when calling ServicesApi->validate_pdf_signatures_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **validate_pdf_signatures_request** | [**ValidatePdfSignaturesRequest**](ValidatePdfSignaturesRequest.md) |  |  |
+
+### Return type
+
+[**InlineObject16**](InlineObject16.md)
 
 ### Authorization
 
